@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>은디코 90일 브랜딩 SNS 대시보드</title>
+    <meta
+      name="description"
+      content="은디코 90일 브랜딩 SNS 운영을 위한 날짜별 캘린더, 메모, 체크리스트, 진행률 차트를 한 화면에서 관리하는 실행형 대시보드"
+    />
+    <meta name="theme-color" content="#c55e2b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="은디코 90일 브랜딩 SNS 운영 대시보드" />
+    <meta
+      property="og:description"
+      content="90일 브랜딩/SNS 운영 계획을 날짜별 캘린더, 메모, 체크리스트, 진행률 차트로 관리하는 정적 웹 대시보드"
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:alt" content="은디코 90일 브랜딩 SNS 운영 대시보드" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="은디코 90일 브랜딩 SNS 운영 대시보드" />
+    <meta
+      name="twitter:description"
+      content="90일 브랜딩/SNS 운영 계획을 날짜별 캘린더, 메모, 체크리스트, 진행률 차트로 관리하는 실행형 대시보드"
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Ndico 90-Day Operating System</p>
+          <h1>은디코 90일 브랜딩<br />SNS 운영 대시보드</h1>
+          <p class="hero-text">
+            유튜브, 쇼츠, 블로그, 무료자료, 템플릿 판매까지 한 흐름으로
+            묶어서 매일 체크할 수 있는 실행형 보드입니다.
+          </p>
+          <div class="hero-quote">
+            “직장인과 초보 1인사업자의 결과물을 더 잘 보이게, 더 잘 팔리게
+            만드는 비주얼 실무 채널”
+          </div>
+          <div class="hero-badges">
+            <span>Visual Practical Brand</span>
+            <span>YouTube to Email Funnel</span>
+            <span>90-Day Execution System</span>
+          </div>
+          <div class="hero-save-dock">
+            <button id="save-dashboard" class="primary-button hero-save-button" type="button">
+              저장
+            </button>
+            <p id="hero-save-status" class="muted hero-save-status">
+              변경 후 저장 버튼을 누르면 전체 대시보드에 반영됩니다.
+            </p>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-card">
+            <label for="start-date">90일 시작일</label>
+            <input id="start-date" type="date" />
+            <p id="date-range" class="muted"></p>
+            <div class="hero-actions">
+              <button id="reset-progress" class="ghost-button" type="button">
+                진행 상태 초기화
+              </button>
+            </div>
+          </div>
+          <div class="panel-card compact">
+            <p class="label">핵심 운영 구조</p>
+            <ul class="mini-list">
+              <li>롱폼 주 1개</li>
+              <li>쇼츠/릴스 주 3개</li>
+              <li>블로그 주 1개</li>
+              <li>커뮤니티 주 2개</li>
+              <li>무료자료 월 1개</li>
+            </ul>
+          </div>
+          <div class="panel-card brand-card">
+            <p class="label">Brand Lens</p>
+            <h2>보이는 구조를 파는 실무 브랜드</h2>
+            <p class="muted">
+              감성 채널이 아니라 결과물의 설득력과 전환을 올리는 브랜드 운영판.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="stats-grid" id="stats-grid"></section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="section-label">Calendar</p>
+              <h2>실제 날짜 기준 90일 캘린더</h2>
+            </div>
+            <p id="calendar-caption" class="muted"></p>
+          </div>
+          <div class="calendar-legend">
+            <span><i class="legend-dot is-today"></i>오늘</span>
+            <span><i class="legend-dot is-selected"></i>선택 날짜</span>
+            <span><i class="legend-dot is-done"></i>완료율 높음</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </section>
+
+        <section class="content-grid">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Today</p>
+                <h2>오늘 할 일</h2>
+              </div>
+              <p id="today-caption" class="muted"></p>
+            </div>
+            <div id="today-tasks" class="task-stack"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">This Week</p>
+                <h2>이번 주 핵심</h2>
+              </div>
+              <p id="current-week-caption" class="muted"></p>
+            </div>
+            <div id="current-week" class="week-focus"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="section-label">Notes</p>
+              <h2>선택한 날짜 메모</h2>
+            </div>
+            <p id="note-caption" class="muted"></p>
+          </div>
+          <div class="note-panel">
+            <textarea
+              id="note-input"
+              class="note-input"
+              placeholder="이 날짜에 해야 할 세부 실행안, 아이디어, 후기, 반응 메모를 적어두세요."
+            ></textarea>
+            <p id="note-status" class="muted"></p>
+          </div>
+        </section>
+
+        <section class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Progress</p>
+                <h2>전체 완료율 차트</h2>
+              </div>
+              <p class="muted">상태별 분포</p>
+            </div>
+            <div id="progress-donut" class="chart-card"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Weekly Pace</p>
+                <h2>주차별 완료율</h2>
+              </div>
+              <p class="muted">12주 진행 흐름</p>
+            </div>
+            <div id="weekly-chart" class="bar-chart"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="section-label">Roadmap</p>
+              <h2>12주 실행 캘린더</h2>
+            </div>
+            <p class="muted">주차별 목표, 콘텐츠, CTA, 무료자료, 상품 출시</p>
+          </div>
+          <div id="weekly-roadmap" class="week-grid"></div>
+        </section>
+
+        <section class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Positioning</p>
+                <h2>은디코가 해결하는 문제</h2>
+              </div>
+            </div>
+            <div id="problems" class="pill-grid"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Playlists</p>
+                <h2>추천 플레이리스트</h2>
+              </div>
+            </div>
+            <div id="playlists" class="detail-stack"></div>
+          </article>
+        </section>
+
+        <section class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Always</p>
+                <h2>콘텐츠 제작 공식</h2>
+              </div>
+            </div>
+            <div id="framework-list" class="pill-grid"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Site Map</p>
+                <h2>자사몰/브랜드 허브 구성</h2>
+              </div>
+            </div>
+            <div id="site-map" class="pill-grid"></div>
+          </article>
+        </section>
+
+        <section class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Products</p>
+                <h2>90일 내 판매 상품</h2>
+              </div>
+            </div>
+            <div id="products" class="detail-stack"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <p class="section-label">Metrics</p>
+                <h2>매주 확인할 지표</h2>
+              </div>
+            </div>
+            <div id="metrics" class="detail-stack"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <template id="task-item-template">
+      <div class="task-item">
+        <div class="task-copy">
+          <p class="task-title"></p>
+          <p class="task-meta"></p>
+        </div>
+        <label class="status-select">
+          <span class="sr-only">상태 변경</span>
+          <select>
+            <option value="todo">시작 전</option>
+            <option value="doing">진행 중</option>
+            <option value="done">완료</option>
+            <option value="hold">보류</option>
+          </select>
+        </label>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
